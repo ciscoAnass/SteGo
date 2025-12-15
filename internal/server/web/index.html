@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SteGo</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">SG</div>
+      <div>
+        <div class="title">SteGo</div>
+        <div class="subtitle">Encrypt + hide text inside an image (PNG output)</div>
+      </div>
+    </div>
+    <div class="pill" id="statusPill">Ready</div>
+  </header>
+
+  <main class="container">
+    <section class="panel info">
+      <div class="infoTitle">Security notes</div>
+      <ul>
+        <li>Steganography is not a replacement for a password manager.</li>
+        <li>If you forget the password, data is unrecoverable.</li>
+        <li>Prefer PNG for reliability.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="embedTab">Embed</button>
+        <button class="tab" data-tab="extractTab">Extract</button>
+      </div>
+
+      <!-- EMBED -->
+      <div class="tabPane active" id="embedTab">
+        <div class="grid">
+          <div class="field">
+            <label>Image (.png, .jpg/.jpeg)</label>
+            <input type="file" id="embedImage" accept=".png,.jpg,.jpeg,image/png,image/jpeg" />
+            <div class="hint" id="capHint">Choose an image to see capacity.</div>
+          </div>
+
+          <div class="field">
+            <label>Output filename (optional)</label>
+            <input type="text" id="outputName" placeholder="example_sealed.png" />
+            <div class="hint">Default: originalname + <code>_sealed.png</code></div>
+          </div>
+
+          <div class="field span2">
+            <label>Secret text (max 100 KB)</label>
+            <textarea id="secretText" rows="8" placeholder="Type or paste your secret here..."></textarea>
+            <div class="hint" id="secretSizeHint">0 bytes</div>
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="embedPass" />
+          </div>
+
+          <div class="field">
+            <label>Confirm password</label>
+            <input type="password" id="embedPass2" />
+          </div>
+
+          <div class="field">
+            <label>Options</label>
+            <div class="row">
+              <label class="check">
+                <input type="checkbox" id="shufflePositions" checked />
+                Shuffle positions (recommended)
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>&nbsp;</label>
+            <div class="row">
+              <button class="btn primary" id="btnEmbed">Embed &amp; Save</button>
+              <button class="btn" id="btnClearEmbed" type="button">Clear</button>
+            </div>
+            <div class="progress" id="embedProgress">
+              <div class="spinner"></div>
+              <div>Working…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" id="embedResult"></div>
+      </div>
+
+      <!-- EXTRACT -->
+      <div class="tabPane" id="extractTab">
+        <div class="grid">
+          <div class="field">
+            <label>Image</label>
+            <input type="file" id="extractImage" accept=".png,.jpg,.jpeg,image/png,image/jpeg" />
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input type="password" id="extractPass" />
+          </div>
+
+          <div class="field">
+            <label>&nbsp;</label>
+            <div class="row">
+              <button class="btn primary" id="btnExtract">Extract</button>
+              <button class="btn" id="btnClearExtract" type="button">Clear</button>
+            </div>
+            <div class="progress" id="extractProgress">
+              <div class="spinner"></div>
+              <div>Working…</div>
+            </div>
+          </div>
+
+          <div class="field span2">
+            <label>Extracted secret</label>
+            <textarea id="extractedText" rows="10" readonly placeholder="Nothing extracted yet."></textarea>
+            <div class="row">
+              <button class="btn" id="btnCopy" type="button">Copy to clipboard</button>
+              <button class="btn" id="btnSaveTxt" type="button">Save to file</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" id="extractResult"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>SteGo • Local-only tool • MIT License</div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
